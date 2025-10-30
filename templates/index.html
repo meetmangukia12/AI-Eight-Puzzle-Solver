@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>8-Puzzle A* Visualizer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="/static/style.css" rel="stylesheet" />
+</head>
+<body>
+  <main class="container">
+    <h1>8-Puzzle A* Visualizer</h1>
+
+    <section class="card">
+      <h2>Input</h2>
+      <p>Enter a state as 9 numbers (0 = blank), separated by spaces or commas. Example: <code>1 2 3 4 5 6 7 8 0</code></p>
+
+      <div class="row">
+        <label for="start">Start state</label>
+        <input id="start" type="text" placeholder="e.g. 1 2 3 4 5 6 0 7 8" />
+      </div>
+
+      <div class="row">
+        <label for="heuristic">Heuristic</label>
+        <select id="heuristic">
+          <option value="manhattan" selected>Manhattan</option>
+          <option value="misplaced">Misplaced Tiles</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button id="btnRandom" class="secondary">Random solvable</button>
+        <button id="btnCheck" class="secondary">Check solvable?</button>
+        <button id="btnSolve">Solve</button>
+      </div>
+
+      <p id="msg" class="msg"></p>
+    </section>
+
+    <section class="grid-wrap">
+      <div>
+        <h2>Current Board</h2>
+        <div id="board" class="board"></div>
+      </div>
+
+      <div class="controls card">
+        <h2>Playback</h2>
+        <div class="play-controls">
+          <button id="btnPrev" disabled> Prev</button>
+          <button id="btnPlay" disabled> Play</button>
+          <button id="btnPause" disabled> Pause</button>
+          <button id="btnNext" disabled>Next </button>
+          <span id="stepInfo">Step 0 / 0</span>
+        </div>
+        <div class="meta">
+          <div>Expanded: <span id="expanded">—</span></div>
+          <div>Cost (moves): <span id="cost">—</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
